@@ -136,3 +136,20 @@
   </script>
 </body>
 </html>
+
+
+<script>
+    async function register(){
+      const res = await fetch('http://127.0.0.1:8000/user/registration/', {
+        method: 'POST',
+        headers: {'Content-Type': 'application/json'},
+        body: JSON.stringify({
+          username: document.getElementById('username').value,
+          email: document.getElementById('email').value,
+          password: document.getElementById('password').value
+        })
+      });
+      const data = await res.json();
+      document.getElementById('out').innerText = JSON.stringify(data, null, 2);
+    }
+  </script>
